@@ -1,0 +1,21 @@
+package test;
+
+import javax.sql.rowset.CachedRowSet;
+import javax.sql.rowset.RowSetProvider;
+
+public class RowSetDemo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try
+		{
+			CachedRowSet rowset = RowSetProvider.newFactory().createCachedRows();
+			
+			rowset.setUrl();
+		}catch(Exception e)
+		{
+			System.out.println(e);
+		}
+	}
+
+}

@@ -1,0 +1,26 @@
+1.write java program using calleble statement and mysql to calculate factorial of no
+
+2. wite java program using callable statment and mysql to execute store function to get area of circle input as radius
+
+
+
+create procedure fact_of_no(IN no int,OUT fact int)
+begin
+DECLARE i INT DEFAULT 1;
+set fact = 1;
+WHILE i <= no DO
+set fact = fact * i;
+set i = i + 1;
+END WHILE;
+end//
+
+
+
+CREATE FUNCTION area_of_circle(radius DOUBLE)
+RETURNS DOUBLE
+DETERMINISTIC
+BEGIN
+    DECLARE area DOUBLE;
+    SET area = 3.14159 * radius * radius;
+    RETURN area;
+END//

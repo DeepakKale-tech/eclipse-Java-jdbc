@@ -1,0 +1,10 @@
+package practice;
+
+public class TextStore {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

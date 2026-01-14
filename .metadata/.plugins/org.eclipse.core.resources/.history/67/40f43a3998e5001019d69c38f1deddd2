@@ -1,0 +1,39 @@
+package practice;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class TextRead {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try
+		{
+		//1 register driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		//2 create connection
+		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/javadb","root","root");
+		//3 create query
+		PreparedStatement pst = con.prepareStatement("select * from texttable");
+		
+		ResultSet rs = pst.executeQuery();
+		//4 execute query
+		int i = pst.executeUpdate();
+		
+		if(i>0)
+		{
+			System.out.println("File Saved successfully....");
+		}
+		
+		// close connection
+		pst.close();
+		con.close();
+		}catch(Exception e)
+		{
+			System.out.println(e);
+		}
+	}
+
+}
